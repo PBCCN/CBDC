@@ -9,4 +9,4 @@ database_id = "dbb878ce-5ce0-4c3c-b524-6a0b696d20bf"
 migrations_dir = "./migrations"
 
 [vars]
-PUBLIC_SITE_URL = "https://example.com"
+PUBLIC_SITE_URL = "https://cbdc1.lily13166063715.workers.dev/"
