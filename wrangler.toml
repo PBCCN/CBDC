@@ -1,11 +1,11 @@
-name = "cbdc-website"
+name = "cbdc-prod"
 compatibility_date = "2026-12-15"
 pages_build_output_dir = "./out"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "cbdc-prod"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "dbb878ce-5ce0-4c3c-b524-6a0b696d20bf"
 migrations_dir = "./migrations"
 
 [vars]
