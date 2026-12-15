@@ -1,0 +1,3 @@
+"use client";
+import { FormEvent, useState } from "react";
+export default function ForgotPage(){const [message,setMessage]=useState("");async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const r=await fetch("/api/auth/forgot-password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:f.get("email")})});const d=await r.json();setMessage(d.message||d.error||"请求失败");}return <main style={{maxWidth:480,margin:"4rem auto",padding:24,fontFamily:"sans-serif"}}><h1>找回密码</h1><form onSubmit={submit}><p><label>注册邮箱<br/><input name="email" type="email" required/></label></p><button>发送重设链接</button></form><p>{message}</p></main>}

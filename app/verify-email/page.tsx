@@ -1,0 +1,3 @@
+"use client";
+import { useEffect, useState } from "react";
+export default function VerifyEmailPage(){const [message,setMessage]=useState("正在验证邮箱…");useEffect(()=>{const token=new URLSearchParams(location.search).get("token");if(!token){setMessage("验证链接无效");return;}fetch("/api/auth/verify-email",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token})}).then(r=>r.json()).then(d=>setMessage(d.message||d.error||"验证失败")).catch(()=>setMessage("验证失败，请稍后重试"));},[]);return <main style={{maxWidth:560,margin:"5rem auto",padding:24,fontFamily:"sans-serif"}}><h1>邮箱验证</h1><p>{message}</p><a href="/login">前往登录</a></main>}

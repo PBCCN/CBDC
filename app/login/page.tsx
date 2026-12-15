@@ -1,0 +1,4 @@
+"use client";
+import { FormEvent, useState } from "react";
+export default function LoginPage(){const [message,setMessage]=useState("");async function submit(e:FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const r=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:f.get("email"),password:f.get("password")})});const d=await r.json();if(r.ok)location.href=d.user.role==="admin"?"/admin":"/";else setMessage(d.error||"登录失败");}
+return <main style={{maxWidth:480,margin:"4rem auto",padding:24,fontFamily:"sans-serif"}}><h1>登录</h1><form onSubmit={submit}><p><label>邮箱<br/><input name="email" type="email" required autoComplete="email"/></label></p><p><label>密码<br/><input name="password" type="password" required autoComplete="current-password"/></label></p><button>登录</button></form><p>{message}</p><p><a href="/forgot-password">忘记密码</a> · <a href="/register">注册</a></p></main>}
